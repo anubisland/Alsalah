@@ -8,14 +8,14 @@
 > **الدليل العملي التفاعلي الشامل لصفة صلاة النبي ﷺ وفقه الأركان والواجبات والسنن وسجود السهو وفق أهل السُنّة والجماعة وفتاوى إسلام ويب (islamweb.net)**
 
 [![AnubisLand](https://img.shields.io/badge/Company-AnubisLand-emerald.svg)](https://github.com/anubisland)
-[![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-amber.svg)](https://anubisland.github.io/Alsalah/)
+[![Live](https://img.shields.io/badge/Live-salah.elwazir.org-amber.svg)](https://salah.elwazir.org/)
 [![Islamic Fiqh](https://img.shields.io/badge/Source-IslamWeb.net-blue.svg)](https://www.islamweb.net)
 [![License: Waqf](https://img.shields.io/badge/License-Waqf_%2F_Open_Source-green.svg)](#)
 
 ---
 
-## 🌟 الرابط المباشر للتطبيق (GitHub Pages)
-👉 **[افتح تطبيق المُصَلِّي المتقن الآن](https://anubisland.github.io/Alsalah/)**
+## 🌟 الرابط المباشر للتطبيق
+👉 **[افتح تطبيق المُصَلِّي المتقن الآن](https://salah.elwazir.org/)**
 
 ---
 
@@ -71,6 +71,10 @@
 
 **وقف وصدقة جارية لوجه الله تعالى 🤲**
 
-## Hosting
+## Development, build and deploy
 
-Also served at **https://salah.elwazir.org** (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (requires `cloudflared` SSH access). GitHub Pages keeps working; all paths are relative.
+Plain static app (no framework): `index.html`, `translations.js`, `sw.js`, `manifest.json`, icons.
+
+- **Run locally:** `python3 -m http.server 8000` then open http://localhost:8000/
+- **Styles:** Tailwind v3 is compiled to the committed `tailwind.css`. After changing classes in `index.html` or `translations.js`, run `npm ci && npm run build:css` and commit the result.
+- **Deploy:** `scripts/deploy_elwazir.sh` publishes to **https://salah.elwazir.org** (self-hosted Caddy, requires `cloudflared` SSH access). Bump `CACHE_NAME` in `sw.js` when the precached file list changes.

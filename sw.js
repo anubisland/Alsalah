@@ -1,4 +1,4 @@
-const CACHE_NAME = 'musalli-app-v1';
+const CACHE_NAME = 'musalli-app-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,7 +9,8 @@ const ASSETS_TO_CACHE = [
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  'https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js'
+  './tailwind.css',
+  './translations.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,14 +33,23 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first so deploys show up immediately; the cache is the offline fallback.
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
-    })
+    fetch(req).then((res) => {
+      if (res.ok && new URL(req.url).origin === self.location.origin) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+      }
+      return res;
+    }).catch(() =>
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
+      })
+    )
   );
 });
