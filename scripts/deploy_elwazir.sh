@@ -11,7 +11,7 @@ OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
 
 # Plain HTML app: copy only the runtime files.
-cp index.html manifest.json sw.js translations.js favicon.ico "$OUT"/
+cp index.html manifest.json sw.js translations.js tailwind.css favicon.ico "$OUT"/
 cp -R icons "$OUT"/icons
 
 [ -f "$OUT/index.html" ] || { echo "index.html missing, refusing to deploy" >&2; exit 1; }
