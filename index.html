@@ -1856,8 +1856,8 @@
       const source = isEn ? window.ALSALAH_I18N.flashcardsData_en : flashcardsData;
       const filtered = source.filter(f => currentFlashcardFilter === 'all' || f.cat === currentFlashcardFilter);
       const lblCard = isEn ? 'Card' : 'بطاقة تثبيت';
-      const lblQ = isEn ? 'What is the ruling on this act?' : '${lblQ}';
-      const lblFlip = isEn ? '👆 Tap to flip card' : '${lblFlip}';
+      const lblQ = isEn ? 'What is the ruling on this act?' : 'ما حكم هذا الفعل في الصلاة؟';
+      const lblFlip = isEn ? '👆 Tap to flip card' : '👆 انقر لقلب البطاقة';
       const lblSrc = isEn ? 'IslamWeb & Majority of Scholars' : 'إسلام ويب وجمهور الفقهاء';
       const lblBack = isEn ? 'Tap to return' : 'انقر للعودة';
 
@@ -2498,8 +2498,8 @@
       const isEn = getLang() === 'en' && window.ALSALAH_I18N;
       const source = isEn ? window.ALSALAH_I18N.commonMistakesList_en : commonMistakesList;
       const filtered = source.filter(m => currentMistakesFilter === 'all' || m.cat === currentMistakesFilter);
-      const proofTitle = isEn ? '📖 Prophetic Proof & Prohibition:' : '${proofTitle}';
-      const fixTitle = isEn ? 'Correct Prophetic Practice:' : '${fixTitle}';
+      const proofTitle = isEn ? '📖 Prophetic Proof & Prohibition:' : '📖 الدليل والنهي النبوي:';
+      const fixTitle = isEn ? 'Correct Prophetic Practice:' : 'التصويب النبوي الصحيح:';
 
       container.innerHTML = filtered.map((m, idx) => `
         <div class="bg-slate-50 border border-slate-200/90 hover:border-rose-400 rounded-3xl p-4 sm:p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
