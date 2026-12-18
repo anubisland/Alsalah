@@ -70,3 +70,7 @@
 ---
 
 **وقف وصدقة جارية لوجه الله تعالى 🤲**
+
+## Hosting
+
+Also served at **https://salah.elwazir.org** (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (requires `cloudflared` SSH access). GitHub Pages keeps working; all paths are relative.
