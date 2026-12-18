@@ -15,9 +15,8 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
-    })
+    // Let a failed precache fail the install so the previous worker and cache stay in place.
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
   );
   self.skipWaiting();
 });
@@ -47,7 +46,7 @@ self.addEventListener('fetch', (event) => {
     }).catch(() =>
       caches.match(req).then((cached) => {
         if (cached) return cached;
-        if (req.mode === 'navigate') return caches.match('./index.html');
+        if (req.mode === 'navigate') return caches.match('./index.html').then((r) => r || Response.error());
         return Response.error();
       })
     )
